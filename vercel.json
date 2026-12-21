@@ -1,21 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "",
-  "outputDirectory": "public",
-  "functions": {
-    "api/mission.js": {
-      "includeFiles": "{assets/**,js/**,index.html,app.css,manifest.webmanifest,sw.js}"
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/api/mission?asset=index.html"
-    },
-    {
-      "source": "/:asset*",
-      "destination": "/api/mission?asset=:asset*"
-    }
-  ]
+  "buildCommand": "node deploy/build-static.cjs",
+  "outputDirectory": "vercel-static"
 }

@@ -19,6 +19,5 @@ No Windows, deploy/start.ps1 inicia a origem. Com cloudflared.exe no PATH, use d
 A URL do Quick Tunnel é temporária. Exporte o backup antes de trocar o endereço.
 Na VM, deploy/publish-vm.ps1 verifica SSH e pré-requisitos, copia a versão e valida a origem autenticada antes de desativar o serviço SmartDealer. O serviço novo pode ser acessado por encaminhamento SSH ou Cloudflare Tunnel. O instalador mantém os arquivos e dados do serviço anterior para recuperação.
 Publicação na Vercel
-Importe a raiz deste projeto usando o preset Other. O vercel.json configura o build e encaminha as páginas e recursos à função autenticada.
-Em Environment Variables, defina MISSION_PASSWORD com pelo menos 16 caracteres para Production e, se usar previews, também para Preview. Faça o deploy e entre com o usuário mission.
+Importe a raiz deste projeto usando o preset Other. O build publica a interface estática para acesso direto pelo domínio de produção.
 Para levar seu planejamento, exporte o JSON na tela Backup do endereço local e restaure-o na mesma tela do domínio de produção.
