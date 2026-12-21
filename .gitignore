@@ -1,0 +1,5 @@
+.runtime/
+.vercel/
+vercel-static/
+.env*
+node_modules/
