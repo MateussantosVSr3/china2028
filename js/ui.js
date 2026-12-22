@@ -28,11 +28,12 @@ const groupOf=p=>Object.keys(groups).find(k=>groups[k].includes(p));
 function toast(message){$('toast').textContent=message;$('toast').className='show';clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>{$('toast').className='';$('toast').textContent=''},3200)}
 function modal(title,body){const d=$('dialog');d.innerHTML='<header><h2 id="dialog-title">'+esc(title)+'</h2>'+ib('Fechar',()=>d.close(),'close')+'</header><div class="dialog-body">'+body+'</div>';if(!d.open)d.showModal();d.scrollTop=0}
 function guard(fn){try{return fn()}catch(e){modal('Não foi possível concluir','<p>'+esc(e.message)+'</p>')}}
-function persist(next){
+function persist(next,sync=true){
  if(localStorage.getItem(KEY)!==rawSaved)throw Error('Os dados mudaram em outra aba. Recarregue antes de continuar.');
  const json=JSON.stringify(next);
  try{localStorage.setItem(KEY,json)}catch{throw Error('O navegador recusou o salvamento. Exporte uma cópia e verifique o espaço disponível.')}
  S=next;rawSaved=json;
+ if(sync)queueCloudSync();
 }
 function change(fn,rerender=true){const next=structuredClone(S);fn(next);persist(next);if(rerender)render()}
 function toggleCheck(key){change(s=>{s.checks[key]=!s.checks[key];if(s.checks[key])s.checkDates[key]=today();else delete s.checkDates[key]})}

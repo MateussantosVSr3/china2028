@@ -48,6 +48,7 @@ try{
  const previous=raw===null?null:JSON.parse(raw);
  const state=migrate(previous);
  if(rawSaved===null||!previous?.planStartUpdated)persist(state);else S=state;
+ queueCloudSync();
  route();
 }catch(e){
  $('main').innerHTML='<h1>Recuperação do planejamento</h1><p>'+esc(e.message)+'</p><p>Os dados originais continuam no navegador. Exporte uma cópia para recuperação.</p>'+btn('Salvar dados originais',()=>download('china2028-recuperacao.json',localStorage.getItem(KEY)??localStorage.getItem(OLD_KEY)??'','application/json'));

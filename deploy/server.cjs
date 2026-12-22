@@ -5,7 +5,7 @@ const path=require('node:path');
 const fs=require('node:fs');
 const {createHash,timingSafeEqual}=require('node:crypto');
 const root=path.resolve(__dirname,'..');
-const assets=['index.html','app.css','sw.js','manifest.webmanifest','assets/icon.svg','assets/icon-192.png','assets/icon-512.png','assets/shanghai.jpg',...Array.from({length:12},(_,i)=>'assets/city-'+i+'.jpg'),...['legacy','catalog','forms','model','ui','dashboard','academy','strategy','management','app'].map(s=>'js/'+s+'.js')];
+const assets=['index.html','app.css','sw.js','manifest.webmanifest','assets/icon.svg','assets/icon-192.png','assets/icon-512.png','assets/shanghai.jpg',...Array.from({length:12},(_,i)=>'assets/city-'+i+'.jpg'),...['legacy','catalog','forms','model','ui','cloud','dashboard','academy','strategy','management','app'].map(s=>'js/'+s+'.js')];
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png'};
 const hash=text=>createHash('sha256').update(text).digest();
 function createHandler(password){
