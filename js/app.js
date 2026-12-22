@@ -1,5 +1,6 @@
 'use strict';
 const views={
+ 'Outras tarefas':publishingPage,
  Dashboard:dashboard,'Mission Briefing':()=>panel('Recomendações por prioridade',briefings().map(r=>'<div class="item">'+chip(['Alta','Média','Planejamento'][r.rank],['red','gold',''][r.rank])+'<div class="grow"><b>'+esc(r.title)+'</b><p class="sub">'+esc(r.body)+'</p></div>'+btn('Abrir',r.open,'arrow','small')+'</div>').join('')||empty('Nenhuma pendência nas regras atuais.')),
  'Meu Dia':dayPage,Semana:weekPage,Tarefas:tasksPage,Calendário:calendarPage,Cronograma:timelinePage,
  Inglês:englishPage,TOEFL:toeflPage,Fluency:fluencyPage,Vocabulário:()=>collection('vocab','Banco de vocabulário'),Flashcards:flashcards,'Diário de erros':()=>collection('errors','Diário de erros'),Simulados:()=>collection('scores','Histórico de simulados e avaliações'),Materiais:()=>panel('Biblioteca de materiais',S.materials.map(o=>'<div class="item"><div class="grow"><b>'+esc(o.name)+'</b><p>'+link(o.link,'Acessar material')+'</p></div>'+btn('Detalhes',()=>openRecord('materials',o),'','small')+'</div>').join(''),buttonNew('materials')),
@@ -17,7 +18,8 @@ function render(){
  $('nav').innerHTML=Object.entries(navGroups).map(([g,items])=>{const collapsed=S.collapsed.includes(g);return '<button class="group-title" aria-label="'+esc(g)+'" aria-expanded="'+!collapsed+'"'+action(()=>change(s=>{s.collapsed=collapsed?s.collapsed.filter(v=>v!==g):[...s.collapsed,g]}))+'><span>'+esc(g)+'</span>'+ico(collapsed?'right':'chev')+'</button>'+(collapsed?'':items.map(navLink).join(''))}).join('');$('nav').scrollTop=top;
  $('side-footer').innerHTML='<button class="nav-link" title="Alternar largura da navegação"'+action(()=>{if(matchMedia('(max-width:820px)').matches)mobileMenu();else change(s=>{s.compact=!s.compact})})+'>'+ico('panel')+'<span>Recolher menu</span></button>';
  $('top').innerHTML='<div class="crumb">'+btn('',mobileMenu,'menu','ghost icon mobile-menu','Abrir navegação')+ico('panel')+'<span>'+esc(groupOf(page))+'</span>'+ico('right')+'<b>'+esc(page)+'</b></div><div class="tools"><small class="top-date">'+esc(fmt(today(),{weekday:'short',day:'numeric',month:'short'}))+'</small>'+ib(S.favorites.includes(page)?'Remover página favorita':'Favoritar página',()=>change(s=>{s.favorites=s.favorites.includes(page)?s.favorites.filter(p=>p!==page):[...s.favorites,page]}),'star')+ib('Alternar tema',()=>change(s=>{s.theme=s.theme==='dark'?'light':'dark'}),'sun')+'</div>';
- const quick=btn('Ações rápidas',quickActions,'plus','primary');
+ const otherTasks=page==='Dashboard'||page==='Tarefas'?navBtn('Outras tarefas','Outras tarefas'):'';
+ const quick=page==='Outras tarefas'?btn('Adicionar publicação',()=>newPost(UI.postWeek||monday(today())),'plus','primary'):otherTasks+btn('Ações rápidas',quickActions,'plus','primary');
  const head='<div class="page-head"><div><span class="eyebrow">'+esc(groupOf(page))+'</span><h1>'+esc(page)+'</h1>'+(subtitles[page]?'<p class="sub">'+esc(subtitles[page])+'</p>':'')+'</div><div class="tools">'+(S.focus?btn('Foco ativo',focusDialog,'timer','small'):'')+quick+'</div></div>';
  $('main').innerHTML=head+views[page]();
  if($('restore'))$('restore').onchange=e=>restoreFile(e.target.files[0]);

@@ -5,7 +5,8 @@ const groups = {
  'Academic Strategy':['FIAP','Professores','Recomendações','Writing Studio','Entrevistas','Portfólio'],
  'China 2028':['China Explorer','Universidades','Enciclopédia CSC','Bolsas','Candidaturas','Documentação','Viagem'],
  'Project Management':['Financeiro','OKRs','Riscos','Relatórios','Conquistas','Anotações'],
- 'System':['Configurações','Backup','Exportação','Aparência']
+ 'System':['Configurações','Backup','Exportação','Aparência'],
+ 'Projetos pessoais':['Outras tarefas']
 };
 const cityNames=['Beijing','Shanghai','Shenzhen','Guangzhou','Hangzhou','Nanjing','Xiamen','Wuhan','Chengdu','Tianjin',"Xi'an",'Suzhou'];
 const universityNames=[...unis,'Shanghai University','Beijing Normal University','Zhejiang Gongshang University','Southwestern University of Finance and Economics','Shanghai University of Finance and Economics','Central University of Finance and Economics','Dongbei University of Finance and Economics'];

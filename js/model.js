@@ -14,6 +14,28 @@ const sum=(a,f)=>a.reduce((v,x)=>v+(Number(f(x))||0),0);
 const percent=(n,total)=>total?Math.min(100,Math.round(n*100/total)):0;
 const between=(d,a,b)=>d>=a&&d<=b;
 const rowNames=(names,prefix)=>names.map((name,i)=>({id:prefix+i,name}));
+function initialPosts(){
+ const rows=[];
+ function post(day,time,name,brand='Nottewear',channel='Instagram',repeat='Semanal'){
+  rows.push({id:'post-'+rows.length,brand,channel,name,time,repeat,date:offset('2026-12-21',day)});
+ }
+ const stories=['Produto da semana','Stories da loja','Enquete de looks','Stories da loja','Divulgação de produtos','Stories da loja','Stories da loja'];
+ stories.forEach((name,day)=>{
+  post(day,'12:00',name.startsWith('Stories')?name:'Stories · '+name);
+  if([1,3,6].includes(day))post(day,'18:00','Stories da loja');
+ });
+ post(0,'19:00','Foto de produto no feed');
+ post(2,'19:00','Reel da Nottewear');
+ post(4,'19:00','Carrossel de looks');
+ post(5,'18:00','Reel da Nottewear');
+ for(const day of [1,3,5])post(day,day===5?'21:00':'20:00','Shorts, Reels e TikTok de terror','Studio Horror','YouTube · Instagram · TikTok');
+ post(6,'20:00','Vídeo longo de terror','Studio Horror','YouTube','Quinzenal');
+ return rows;
+}
+function postOccurs(post,date){
+ const elapsed=delta(post.date,date);
+ return elapsed===0||elapsed>0&&(post.repeat==='Semanal'&&elapsed%7===0||post.repeat==='Quinzenal'&&elapsed%14===0);
+}
 const defaults=()=>{
  const base=Object.fromEntries(Object.keys(forms).map(k=>[k,[]]));
  const routine=weekdays.map((_,i)=>[['Fluency Academy',60,'Fluency'],[weeklySkills[i],30,skills.includes(weeklySkills[i])?weeklySkills[i]:i===4?'Grammar':'TOEFL'],[i===5?'Correção de erros':i===6?'Inglês leve':'Vocabulário',15,'Vocabulary'],[i===6?'Planejamento da semana':'Conversação',15,'Speaking']]);
@@ -24,6 +46,13 @@ const defaults=()=>{
   universities:rowNames(universityNames,'uni-').map(o=>({...o,status:'A pesquisar'})),docs:rowNames(docnames,'doc-'),okrs:rowNames(okrNames,'okr-'),risks:rowNames(riskNames,'risk-'),
   milestones:roadmap.flatMap(([month,names])=>names.split(';').map((name,i)=>({id:'r-'+month+'-'+i,name,start:month+'-01',date:offset(month+'-28',new Date(+month.slice(0,4),+month.slice(5),0).getDate()-28),certainty:'Estimado',category:/FIAP|professor|TCC|histórico/i.test(name)?'FIAP':/inglês|TOEFL|Fluency/i.test(name)?'Inglês':'CSC'}))),
   weeklyItems:[...weekly,'Revisar documentos pendentes','Manter contato com professores'].map((name,i)=>({name,id:String(i),category:['Inglês','Inglês','Universidades','CSC','FIAP','Carreira','Finanças','Documentos','FIAP'][i],minutes:20,priority:'Normal',weekday:'Dom'})),
+  posts:initialPosts(),
+  postGoals:[
+   ['YouTube','Shorts de terror','3 por semana'],['YouTube','Vídeos longos de terror','1 a cada 15 dias'],
+   ['Instagram Studio Horror','Reels','3 por semana'],['TikTok Studio Horror','Vídeos curtos','3 por semana'],
+   ['Instagram Nottewear','Stories','2 a 3 por dia'],['Instagram Nottewear','Reels','2 por semana'],
+   ['Instagram Nottewear','Fotos e carrosséis','2 por semana']
+  ].map(([channel,name,frequency],i)=>({id:'post-goal-'+i,channel,name,frequency})),
   academic:[
    ['Organizar certificados e portfólio','Certificado','2027-08-31'],['Confirmar contatos institucionais após a formatura','Networking','2027-10-15'],
    ['Conferir acesso ao histórico e à declaração de conclusão','Documento acadêmico','2027-10-29'],['Revisar pendências acadêmicas e entrega do TCC','TCC','2027-10-29']

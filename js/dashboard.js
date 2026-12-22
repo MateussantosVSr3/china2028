@@ -72,6 +72,36 @@ function routineDialog(index=weekday(UI.day)){
  const values={capacity:S.availability[index]};S.routine[index].forEach(([name,min,skill],i)=>Object.assign(values,{['name'+i]:name,['min'+i]:min,['skill'+i]:skill}));
  formDialog('Rotina semanal · '+weekdays[index],[['capacity','Disponibilidade total do dia em minutos','integer',true],...fields],values,v=>{change(s=>{if(!(s.routineHistory||[]).some(h=>h.until===today()))(s.routineHistory??=[]).push({until:today(),routine:structuredClone(s.routine)});s.availability[index]=v.capacity;s.routine[index]=[0,1,2,3].map(i=>[v['name'+i],v['min'+i],v['skill'+i]])},false)},'<div class="filters">'+weekdays.map((day,i)=>btn(day,()=>routineDialog(i),'','small '+(i===index?'selected':''))).join('')+'</div>');
 }
+function newPost(date){
+ editRecord('posts',null,{date,time:'12:00',brand:'Nottewear',channel:'Instagram',repeat:'Única'});
+}
+function publishingPage(){
+ const week=UI.postWeek||monday(today());
+ function showWeek(date){UI.postWeek=monday(date);render()}
+ function postLine(post,date){
+  const published=(post.published||[]).includes(date);
+  function toggle(){change(s=>{
+   const entry=s.posts.find(row=>row.id===post.id);
+   const dates=entry.published||[];
+   entry.published=dates.includes(date)?dates.filter(d=>d!==date):[...dates,date];
+  })}
+  return '<div class="item task-line"><input type="checkbox" aria-label="'+esc('Publicado · '+post.name)+'" '+(published?'checked':'')+action(toggle)+'><div class="grow"><b class="'+(published?'done':'')+'">'+esc(post.time+' · '+post.name)+'</b><small>'+esc([post.brand,post.channel,post.repeat].join(' · '))+'</small></div>'+editBtn('posts',post)+'</div>';
+ }
+ const calendar=days(week,7).map(date=>{
+  const rows=S.posts.filter(post=>postOccurs(post,date)).sort((a,b)=>a.time.localeCompare(b.time,'pt-BR'));
+  return panel(fmt(date,{weekday:'long',day:'numeric',month:'short'}),rows.map(post=>postLine(post,date)).join('')||empty('Nenhuma publicação programada.'),btn('Adicionar',()=>newPost(date),'plus','small'));
+ });
+ const navigation=btn('Anterior',()=>showWeek(offset(week,-7)))+btn('Esta semana',()=>showWeek(today()))+btn('Próxima',()=>showWeek(offset(week,7)))+dateControl(week,showWeek,'Escolher semana');
+ const goals=S.postGoals.map(goal=>'<div class="item"><div class="grow"><b>'+esc(goal.name)+'</b><small>'+esc(goal.channel+' · '+goal.frequency)+'</small></div>'+editBtn('postGoals',goal)+'</div>').join('');
+ return stack(section('Cronograma semanal de postagens',navigation),...calendar,
+  panel('Frequência ideal de publicação',goals,buttonNew('postGoals')),
+  panel('Metas mensais',grid([
+   stat('Studio Horror','12 vídeos curtos','36 publicações nas 3 plataformas'),
+   stat('Studio Horror','2 vídeos longos','Exclusivos para YouTube'),
+   stat('Nottewear','16 posts no feed','8 Reels + 8 fotos ou carrosséis'),
+   stat('Nottewear','60–90 Stories','Presença diária da marca')
+  ].join(''))));
+}
 function weekPage(){
  const w=monday(UI.week),dates=days(w,7),plan=S.plans[w]||distribute(S,w),unplaced=S.weeklyItems.filter(o=>!plan[o.id]);
  return stack(panel('Planejamento da semana','<p class="sub">A distribuição reserva a rotina de inglês e as tarefas datadas. Atividades complementares entram conforme capacidade, prioridade e prazo.</p>',dateControl(w,d=>{UI.week=monday(d);render()},'Semana')),

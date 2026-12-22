@@ -35,6 +35,8 @@ const forms={
  cities:['Cidade',[nameField,['unis','Universidades'],['cost','Custo estimado e moeda'],['climate','Clima'],['transport','Transporte'],['economy','Economia'],['opportunities','Oportunidades acadêmicas'],urlField,['verified','Data da consulta','date'],noteField]],
  guides:['Ficha de pesquisa',[nameField,['section','Central',['China Explorer','Enciclopédia CSC']],['note','Conteúdo','long'],['source','Fonte oficial'],urlField,['year','Ano do edital','year'],['verified','Última verificação','date'],['status','Confirmação',['Roteiro de pesquisa','Histórico','Confirmado no edital']]]],
  milestones:['Marco',[nameField,['start','Início','date',true],['date','Data prevista','date',true],['category','Categoria',subjects],['certainty','Prazo',['Estimado','Confirmado']],['depends','Depende do marco','#milestones'],noteField]],
+ posts:['Publicação',[nameField,['brand','Marca',['Studio Horror','Nottewear'],true],['channel','Plataforma','text',true],['date','Primeira publicação','date',true],['time','Horário','time',true],['repeat','Repetição',['Única','Semanal','Quinzenal'],true],noteField]],
+ postGoals:['Frequência de publicação',[['channel','Plataforma','text',true],nameField,['frequency','Frequência','text',true]]],
  weeklyItems:['Tarefa semanal',[nameField,['category','Categoria',subjects],['minutes','Duração em minutos','positive',true],['priority','Prioridade',['Normal','Alta','Baixa']],['weekday','Concluir até',weekdays]]]
 };
 const recordTitle=o=>String(o.name||o.word||o.skill||o.category||o.currency||o.note||o.date||'Registro');

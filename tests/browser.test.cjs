@@ -24,6 +24,14 @@ test('navegador real · migração, páginas, formulários, foco, backup, celula
  assert.equal(await js("S.goal"),930);assert.equal(await js("S.checks['doc-0']"),true);
  const old=await js('localStorage.getItem(OLD_KEY)');
  for(const page of await js('pages')){assert.equal(await js('go('+JSON.stringify(page)+');document.querySelector("main h1").textContent'),page)}
+ await js(`go('Dashboard');[...document.querySelectorAll('.page-head button')].find(b=>b.textContent==='Outras tarefas').click();UI.postWeek='2026-12-21';render()`);
+ assert.equal(await js("document.querySelectorAll('main .task-line').length"),18);
+ await js(`document.querySelector('main .task-line input').click();[...document.querySelectorAll('main button')].find(b=>b.textContent==='Próxima').click()`);
+ assert.equal(await js("document.querySelectorAll('main .task-line').length"),17);
+ assert.equal(await js("document.querySelector('main .task-line input').checked"),false);
+ await js(`document.querySelector('.page-head .primary').click();$('edit-form').elements.name.value='Lançamento especial';$('edit-form').requestSubmit();editRecord('posts',S.posts.at(-1).id);$('edit-form').elements.time.value='16:30';$('edit-form').requestSubmit();location.reload()`);await sleep(150);await ready();
+ assert.equal(await js("S.posts.at(-1).time"),'16:30');
+ assert.equal(await js("S.tasks.some(t=>t.name==='Lançamento especial')"),false);
  await js(`go('Meu Dia');editRecord('tasks',null,{date:today()});const form=document.querySelector('#edit-form');form.elements.name.value='Entrega teste';form.elements.category.value='FIAP';form.elements.minutes.value='30';form.requestSubmit()`);
  assert.equal(await js("S.tasks.at(-1).name"),'Entrega teste');
  await js(`const input=[...document.querySelectorAll('main input[type=checkbox]')].find(x=>x.getAttribute('aria-label')==='Entrega teste');input.click();location.reload()`);await sleep(150);await ready();
